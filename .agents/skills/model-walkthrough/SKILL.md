@@ -38,7 +38,8 @@ Fill in What, Why and Next. Leave What I see as a prompt for the user, or draft 
 7. Tuning: k-fold cross-validation over a small hyperparameter grid (for example tree depth, number of trees, regularisation strength). Reason: hyperparameters balance under- and overfitting and must be chosen without touching the test set.
 8. Evaluation:
    - Regression: MSE, MAE (and R squared if useful).
-   - Classification: confusion matrix, accuracy, precision, recall, F1. Say which matters more for the business (for example recall when missing a positive is costly). Mention macro vs micro averaging if there are more than two classes.
+   - Classification: confusion matrix first. Then pick the metric from the business cost: mispredictions worse = precision; missed cases worse = recall; both bad = F1. Check class balance. If the data is imbalanced, do not rely on accuracy.
+   - Averaging: macro = mean of the per-class scores (every class counts equally; use when no class matters more). Micro = pool TP, FP and FN across classes first (large classes dominate). Single class = report only that class when it matters most to the business. Use `classification_report`, then say which average was chosen and why.
    - Compare train and test scores to spot overfitting.
 9. Interpretation: feature importances or coefficients, and what they mean in plain business terms.
 10. Limitations and next steps: class imbalance (undersampling or synthetic data), regularisation (L1/L2), more features, and where a human should stay in or on the loop.
